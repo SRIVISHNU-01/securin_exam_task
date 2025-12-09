@@ -150,6 +150,6 @@ app.get('/api/recipes/search', async (req, res) => {
 // Start the server
 // -----------------------------------------------------------------------------
 app.listen(PORT, () => {
-    console.log(`\n🚀 Server is up and running!`);
-    console.log(`👉 Access the app at http://localhost:${PORT}\n`);
+    console.log(`\nServer is up and running!`);
+    console.log(`Access the app at http://localhost:${PORT}\n`);
 });

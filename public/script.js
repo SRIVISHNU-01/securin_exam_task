@@ -69,7 +69,7 @@ function setupEventListeners() {
  */
 async function loadRecipes() {
     // Show a loading state
-    elements.recipeGrid.innerHTML = '<div class="loading">Loading deliciousness...</div>';
+    elements.recipeGrid.innerHTML = '<div class="loading">Loading recipes...</div>';
 
     const query = elements.searchInput.value.trim();
 
@@ -95,7 +95,7 @@ async function loadRecipes() {
 
     } catch (error) {
         console.error("Failed to load recipes:", error);
-        elements.recipeGrid.innerHTML = '<li class="error">⚠️ Unable to load recipes. Please try again.</li>';
+        elements.recipeGrid.innerHTML = '<li class="error">Unable to load recipes. Please try again.</li>';
     }
 }
 
@@ -107,7 +107,7 @@ function displayRecipes(recipes) {
     elements.recipeGrid.innerHTML = ''; // Clear current list
 
     if (recipes.length === 0) {
-        elements.recipeGrid.innerHTML = '<li class="empty">No recipes found matching your taste! 😔</li>';
+        elements.recipeGrid.innerHTML = '<li class="empty">No recipes found matching your taste!</li>';
         return;
     }
 
@@ -125,9 +125,9 @@ function displayRecipes(recipes) {
         li.innerHTML = `
             <h3>${recipe.title}</h3>
             <div class="recipe-meta">
-                <span class="rating">⭐ ${recipe.rating || 'N/A'}</span>
-                <span class="separator">•</span>
-                <span class="time">⏱️ ${recipe.total_time || '?'} min</span>
+                <span class="rating">Rating: ${recipe.rating || 'N/A'}</span>
+                <span class="separator"> | </span>
+                <span class="time">Time: ${recipe.total_time || '?'} min</span>
             </div>
             <p>${description}</p>
         `;
